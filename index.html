@@ -166,6 +166,19 @@ dialog{--text:#1d1d1f;--muted:#6e6e73;--accent:#0a7aff;--accent-2:#0062d6;--line
   .cta .btn{flex:1 1 100%}
   .titlebar .t{font-size:12px}
 }
+.tokhead{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 18px}
+.dlg .tokhead .logo{width:64px;height:64px;margin:0;flex:none}
+.tkey{display:grid;place-items:center;width:44px;height:44px;color:var(--accent);transform-origin:50% 18%;animation:goyang 1.8s ease-in-out infinite;transition:color .3s}
+.tkey svg{width:36px;height:36px;overflow:visible}
+.tkey .sh{transform-origin:16px 11px;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+.tkey.salah{color:#e0372c;animation:goyangCepat .4s ease-in-out infinite}
+.tkey.open{animation:none;color:#1fa23c}
+.tkey.open .sh{transform:translateY(-1px) rotate(28deg)}
+.tkey.open svg{animation:buka .6s ease-out both}
+@keyframes goyang{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(-16deg)}22%{transform:rotate(14deg)}34%{transform:rotate(-10deg)}46%{transform:rotate(7deg)}56%{transform:rotate(-3deg)}}
+@keyframes goyangCepat{0%,100%{transform:rotate(0)}20%{transform:rotate(-20deg)}50%{transform:rotate(18deg)}80%{transform:rotate(-12deg)}}
+@keyframes buka{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.dlg:has(#vToken:not([hidden])) > .logo{display:none}
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .logo,.logo:hover{transform:none}
@@ -327,6 +340,11 @@ dialog{--text:#1d1d1f;--muted:#6e6e73;--accent:#0a7aff;--accent-2:#0062d6;--line
 
     <!-- Langkah 3 (Admin Utama): token Google Authenticator -->
     <form id="vToken" hidden novalidate autocomplete="off">
+      <div class="tokhead">
+        <span class="logo"><img src="logo.png" alt="Logo RevitBook"></span>
+        <span class="tkey" id="tkey" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path class="sh" d="M8 11V7.5a4 4 0 018 0V11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><rect x="5" y="11" width="14" height="10" rx="2.6" fill="currentColor"/><circle cx="12" cy="15.4" r="1.5" fill="#fff"/><path d="M12 16.2v2.2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+        <span class="logo"><img src="googleauth.png" alt="Logo Google Authenticator" onerror="this.parentNode.style.display='none'"></span>
+      </div>
       <h2 id="tTitle">Masukkan Token</h2>
       <p id="tSub">Buka Google Authenticator di HP Anda, lalu masukkan kode 6 digit untuk RevitBook.</p>
       <div id="tDaftar" hidden>
@@ -433,6 +451,7 @@ dialog{--text:#1d1d1f;--muted:#6e6e73;--accent:#0a7aff;--accent-2:#0062d6;--line
       $('qrKey').textContent=String(d.secret||'').replace(/(.{4})/g,'$1 ').trim();
       if(window.QRCode){try{new QRCode($('qr'),{text:d.uri,width:176,height:176,correctLevel:QRCode.CorrectLevel.M})}catch(e){$('qr').hidden=true}}else{$('qr').hidden=true}
     }
+    $('tkey').classList.remove('open','salah');$('tk').disabled=false;$('tgo').disabled=false;$('tgo').textContent='Verifikasi';
     $('tk').value='';$('terr').hidden=true;vForm.hidden=true;swap(vToken,false);$('tk').focus({preventScroll:true});
   }
   async function loginAdmin(username,password){
@@ -465,6 +484,12 @@ dialog{--text:#1d1d1f;--muted:#6e6e73;--accent:#0a7aff;--accent-2:#0062d6;--line
   function msg(t){err.textContent=t;err.hidden=!t}
   function busy(b){$('lgo').disabled=b;$('lgo').textContent=b?'Memeriksa…':'Masuk'}
 
+  /* Token benar: kunci terbuka, lalu pindah halaman */
+  function bukaKunci(lanjut){
+    $('tk').disabled=true;$('tgo').textContent='Terverifikasi';
+    $('tkey').classList.add('open');
+    setTimeout(lanjut,reduce.matches?250:1100);
+  }
   function msgT(t){$('terr').textContent=t;$('terr').hidden=!t}
   $('tback').addEventListener('click',function(){showForm('admin')});
   vToken.addEventListener('submit',function(e){
@@ -472,9 +497,10 @@ dialog{--text:#1d1d1f;--muted:#6e6e73;--accent:#0a7aff;--accent-2:#0062d6;--line
     var kode=$('tk').value.replace(/\s/g,'');
     if(!PEND){showForm('admin');return}
     if(!/^\d{6}$/.test(kode)){msgT('Masukkan 6 digit kode dari Google Authenticator.');return}
-    msgT('');$('tgo').disabled=true;$('tgo').textContent='Memeriksa…';
+    msgT('');$('tkey').classList.remove('salah');$('tgo').disabled=true;$('tgo').textContent='Memeriksa…';
     panggilAdmin({username:PEND.u,password:PEND.p,kode:kode}).then(function(d){
-      if(d.status==='ok'){masukAdmin(d);return}
+      if(d.status==='ok'){bukaKunci(function(){masukAdmin(d)});return}
+      $('tkey').classList.add('salah');
       $('tgo').disabled=false;$('tgo').textContent='Verifikasi';msgT(d.pesan||'Kode tidak diterima.');$('tk').select();
     }).catch(function(x){$('tgo').disabled=false;$('tgo').textContent='Verifikasi';msgT(x&&x.soft?x.soft:'Tidak dapat terhubung ke server. Coba lagi.')});
   });
