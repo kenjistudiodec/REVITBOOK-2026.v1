@@ -478,7 +478,7 @@ table.nego{min-width:1050px}
   <section class="panel box">
     <div class="ph"><span class="ic" style="background:linear-gradient(160deg,#b184ff,#6a35e0)" data-i="cart"></span><div><h2>Daftar Pesanan</h2></div><span class="cnt" id="cnt">0 data</span></div>
     <label class="tsq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Cari nomor bukti/pesanan, kode negosiasi, kode item, atau penyedia…" aria-label="Cari data" autocomplete="off"></label>
-    <div class="tw"><table class="tbl lap" aria-label="Daftar Pesanan"><thead><tr><th>No</th><th>Tanggal</th><th>Nomor Bukti/Pesanan</th><th>Kode Negosiasi</th><th>Kode Item</th><th>Jenis Biaya</th><th>Penyedia</th><th class="r">Jumlah Item</th><th class="r">Total Pesanan</th><th>Status</th><th class="r noprint">Aksi</th></tr></thead><tbody id="tb" aria-live="polite"></tbody></table></div>
+    <div class="tw twl"><table class="tbl lap" aria-label="Daftar Pesanan"><thead><tr><th>No</th><th>Tanggal</th><th>Nomor Bukti/Pesanan</th><th>Kode Negosiasi</th><th>Kode Item</th><th>Jenis Biaya</th><th>Penyedia</th><th class="r">Jumlah Item</th><th class="r">Total Pesanan</th><th>Status</th><th class="r noprint">Aksi</th></tr></thead><tbody id="tb" aria-live="polite"></tbody></table></div>
   </section>
 </main>
 <div class="dock"><nav aria-label="Aksi halaman">
@@ -1295,5 +1295,123 @@ table.nego{min-width:1050px}
   document.querySelectorAll('input[type="date"]').forEach(enhance);
 })();
 </script>
+<style>
+/* ===== Mode smartphone: jarak kiri-kanan elemen 5px, tidak ada elemen terpotong ===== */
+@media (max-width:600px){
+html,body{overflow-x:hidden;max-width:100%}
+.nav{padding:8px 5px;padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
+.brand{flex:1;min-width:0}
+.acct{flex:none;min-width:0;max-width:40%}.acct b{max-width:100px}
+.wrap{padding:12px 5px}
+.head{gap:8px;margin-bottom:12px}.head>div{min-width:0}
+.stats{grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.stat{padding:12px 14px}
+.box{padding:12px 5px}
+.ph{flex-wrap:wrap;gap:8px;margin-bottom:12px}.ph>div{min-width:0;flex:1 1 140px}.ph h2{font-size:16px}
+/* tabel daftar pesanan menjadi kartu */
+.tw.twl{overflow:visible;box-shadow:none;border-radius:0;background:none}
+table.tbl.lap{min-width:0;display:block;font-size:13px}
+.tbl.lap thead{display:none}
+.tbl.lap tbody{display:grid;gap:8px}
+.tbl.lap tbody tr{display:block;background:var(--card);border-radius:12px;box-shadow:0 0 0 .5px var(--line),0 2px 8px rgba(30,30,80,.07);padding:4px 10px}
+.tbl.lap tbody tr:hover{background:var(--card)}
+.tbl.lap tbody tr td{display:block;position:relative;padding:7px 0 7px 46%;border-bottom:.5px solid var(--line);text-align:right;min-width:0;white-space:normal;word-break:break-word}
+.tbl.lap tbody tr td:last-child{border-bottom:0}
+.tbl.lap td::before{position:absolute;left:0;top:9px;width:44%;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left}
+.tbl.lap tbody tr td:nth-child(1)::before{content:"No"}
+.tbl.lap tbody tr td:nth-child(2)::before{content:"Tanggal"}
+.tbl.lap tbody tr td:nth-child(3)::before{content:"No. Bukti"}
+.tbl.lap tbody tr td:nth-child(4)::before{content:"Kode Negosiasi"}
+.tbl.lap tbody tr td:nth-child(5)::before{content:"Kode Item"}
+.tbl.lap tbody tr td:nth-child(6)::before{content:"Jenis Biaya"}
+.tbl.lap tbody tr td:nth-child(7)::before{content:"Penyedia"}
+.tbl.lap tbody tr td:nth-child(8)::before{content:"Jumlah Item"}
+.tbl.lap tbody tr td:nth-child(9)::before{content:"Total Pesanan"}
+.tbl.lap tbody tr td:nth-child(10)::before{content:"Status"}
+.tbl.lap tbody tr td.kit .kode{margin-left:auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tbl.lap tbody tr td.brg{min-width:0}
+.tbl.lap tbody tr td:nth-child(11){padding-left:0;text-align:left}
+.tbl.lap tbody tr td:nth-child(11)::before{content:none}
+.tbl.lap .aksi{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.tbl.lap .aksi .bayar{flex:1 1 auto}
+.tbl.lap tbody tr td.state{padding:24px 8px;text-align:center;border:0}
+.tbl.lap td.state::before{content:none}
+/* tabel di dalam modal: kartu per baris */
+.pk .tw,.py .tw,#itBox .tw{max-height:none;overflow:visible}
+.pk .tw{max-height:min(52vh,420px);overflow-y:auto;overflow-x:hidden}
+table.pktbl,.py table.pktbl,#itBox table.pktbl{min-width:0;display:block;font-size:13px}
+.pktbl thead{display:none}
+.pktbl tbody,.pktbl tfoot{display:grid;gap:8px}.pktbl tfoot{margin-top:8px}
+.pktbl tbody tr{display:block;background:rgba(120,120,128,.09);border-radius:12px;padding:4px 10px}
+.pktbl tbody tr:hover,.py .pktbl tbody tr:hover{background:rgba(120,120,128,.09)}
+.pktbl tbody td,#itBox table.pktbl tbody tr td,#itBox table.pktbl tbody tr:last-child td{display:block;position:relative;padding:7px 0 7px 46%;border:0;border-bottom:.5px solid var(--line);background:none;text-align:right;white-space:normal;word-break:break-word}
+.pktbl tbody td:last-child{border-bottom:0}
+.pktbl td.ck{width:auto;text-align:right}
+.pktbl td::before{position:absolute;left:0;top:9px;width:44%;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left}
+#itTb td:nth-child(1)::before{content:"No"}
+#itTb td:nth-child(2)::before{content:"Kode Item"}
+#itTb td:nth-child(3)::before{content:"Nama Barang"}
+#itTb td:nth-child(4)::before{content:"Jumlah"}
+#itTb td:nth-child(5)::before{content:"Harga Satuan"}
+#itTb td:nth-child(6)::before{content:"Total"}
+#kitTb td:nth-child(1)::before{content:"No"}
+#kitTb td:nth-child(2)::before{content:"Kode Item"}
+#kitTb td:nth-child(3)::before{content:"Nama Barang"}
+#kitTb td:nth-child(4)::before{content:"Jumlah"}
+#kitTb td:nth-child(5)::before{content:"Harga Satuan"}
+#kitTb td:nth-child(6)::before{content:"Total"}
+#pkTb td:nth-child(1)::before{content:"Pilih"}
+#pkTb td:nth-child(2)::before{content:"No"}
+#pkTb td:nth-child(3)::before{content:"Kode Item"}
+#pkTb td:nth-child(4)::before{content:"Nama Barang"}
+#pkTb td:nth-child(5)::before{content:"Jumlah"}
+#pkTb td:nth-child(6)::before{content:"Harga Satuan"}
+#pkTb td:nth-child(7)::before{content:"Total"}
+#yTb td:nth-child(1)::before{content:"No"}
+#yTb td:nth-child(2)::before{content:"Kode Item"}
+#yTb td:nth-child(3)::before{content:"Nama Barang"}
+#yTb td:nth-child(4)::before{content:"Jumlah"}
+#yTb td:nth-child(5)::before{content:"Harga Satuan"}
+#yTb td:nth-child(6)::before{content:"Total"}
+#yTb td:nth-child(7)::before{content:"Pajak"}
+#yTb td:nth-child(8)::before{content:"Setelah Pajak"}
+#yPjTb td:nth-child(1)::before{content:"Kode ID"}
+#yPjTb td:nth-child(2)::before{content:"Kode Item"}
+#yPjTb td:nth-child(3)::before{content:"No. Negosiasi"}
+#yPjTb td:nth-child(4)::before{content:"Nama Barang"}
+#yPjTb td:nth-child(5)::before{content:"Sebelum Pajak"}
+#yPjTb td:nth-child(6)::before{content:"Pajak"}
+#yPjTb td:nth-child(7)::before{content:"Total Pajak"}
+/* baris total / kosong (td colspan) */
+.pktbl tbody tr:has(>td[colspan]){display:flex;justify-content:space-between;gap:10px;background:rgba(10,122,255,.08);font-weight:700}
+.pktbl tbody tr:has(>td[colspan]) td{display:block;padding:7px 0!important;border:0!important;background:none!important;text-align:left}
+#itTb td[colspan]::before,#yPjTb td[colspan]::before,#pkTb td[colspan]::before,#yTb td[colspan]::before{content:none}
+#itTb td[colspan]+td::before,#yPjTb td[colspan]+td::before,#yTb td[colspan]+td::before{content:none}
+#itTb td[colspan]+td,#yPjTb td[colspan]+td,#yTb td[colspan]+td{text-align:right!important}
+.py .pktbl tfoot tr{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;padding:10px;border-radius:12px}
+.py .pktbl tfoot td{display:block;padding:0;border:0;background:none;text-align:left}
+.py .pktbl tfoot td[colspan]{flex:1 1 100%}
+#yTb td.pjc{min-width:0;padding-left:0;text-align:left}
+#yTb td.pjc::before{position:static;display:block;width:auto;margin-bottom:4px}
+.py select.pj{min-width:0;width:100%}
+.py .py-tb{max-width:none}
+/* modal */
+.toast{left:5px;right:5px;max-width:none}
+.ov{padding:calc(8px + env(safe-area-inset-top)) 5px calc(8px + env(safe-area-inset-bottom))}
+.mcard,.mcard.w,.nm,.pm,.pk,.py,.xm,.pv,.vw{width:100%}
+.mcard:not(.od){padding:16px 10px}
+.od-grid{grid-template-columns:1fr 1fr;gap:6px}.oc{padding:9px 10px}
+.mfoot{flex-wrap:wrap}.mfoot .btn{min-width:0}
+.nm-sec{flex-wrap:wrap}
+.pickrow{width:100%}.pickrow .btn{flex:1 1 auto}
+.pv-main,.xm-side{padding:6px}.xm-side{padding-right:6px}
+.xm-g2{grid-template-columns:1fr}
+/* dock bawah */
+.dock{padding:0 5px;bottom:calc(5px + env(safe-area-inset-bottom))}
+.dock nav{width:100%;gap:2px;padding:6px 4px}
+.d{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px;text-align:center;line-height:1.2}
+.d .ic{width:36px;height:36px}
+}
+</style>
 </body>
 </html>
