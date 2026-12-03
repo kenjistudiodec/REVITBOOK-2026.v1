@@ -58,18 +58,40 @@
       '</div>' +
     '</div>';
 
-  function show() { overlay.classList.add('show'); }
+  var manualText = 'Buka menu browser (ikon titik tiga ⋮), lalu pilih <b>Install aplikasi</b> atau <b>Tambahkan ke layar utama</b>.';
+
+  function setMode() {
+    var canNative = !!deferredPrompt && !isIOS;
+    document.getElementById('pwa-text').innerHTML = isIOS ? iosText : (canNative ? normalText : manualText);
+    document.getElementById('pwa-install').textContent = canNative ? 'Install' : 'Mengerti';
+  }
+  function show() { setMode(); overlay.classList.add('show'); }
   function hide() { overlay.classList.remove('show'); }
+
+  function doInstall() {
+    if (isIOS || !deferredPrompt) { hide(); return; }
+    var dp = deferredPrompt;
+    hide();
+    dp.prompt();
+    dp.userChoice.then(function () {
+      deferredPrompt = null;
+    });
+  }
 
   function mount() {
     document.body.appendChild(overlay);
     document.getElementById('pwa-later').addEventListener('click', hide);
-    document.getElementById('pwa-install').addEventListener('click', function () {
-      if (isIOS || !deferredPrompt) { hide(); return; }
-      hide();
-      deferredPrompt.prompt();
-      deferredPrompt.userChoice.then(function () { deferredPrompt = null; });
-    });
+    document.getElementById('pwa-install').addEventListener('click', doInstall);
+
+    // Tombol Install di halaman (di samping "Lihat fitur")
+    var pageBtn = document.getElementById('pwaInstallBtn');
+    if (pageBtn) {
+      pageBtn.hidden = false; // aplikasi belum terinstall -> tombol tampil
+      pageBtn.addEventListener('click', function () {
+        if (deferredPrompt && !isIOS) doInstall();
+        else show(); // iOS / prompt tidak tersedia -> tampilkan petunjuk
+      });
+    }
     // iOS tidak punya beforeinstallprompt -> tampilkan petunjuk manual
     if (isIOS) setTimeout(show, 800);
   }
@@ -80,12 +102,14 @@
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault();
     deferredPrompt = e;
-    if (document.body) setTimeout(show, 600);
-    else document.addEventListener('DOMContentLoaded', function () { setTimeout(show, 600); });
+    function go() { setTimeout(show, 600); }
+    if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
   });
 
   window.addEventListener('appinstalled', function () {
     deferredPrompt = null;
     hide();
+    var b = document.getElementById('pwaInstallBtn');
+    if (b) b.hidden = true;
   });
 })();
