@@ -88,6 +88,7 @@ td{padding:12px 14px;border-bottom:.5px solid var(--line);vertical-align:middle}
 tbody tr:hover{background:rgba(10,122,255,.06)}tbody tr:last-child td{border-bottom:0}
 .r{text-align:right}.nw{white-space:nowrap}.num{font-variant-numeric:tabular-nums}
 .uraian{min-width:240px;max-width:320px;color:var(--muted)}
+.ulist{margin:0;padding-left:20px}.ulist li{padding:1px 0}.ulist li::marker{font-weight:600}
 table.tbl{min-width:1100px}
 .tbl td.state{padding:36px 16px}
 .tbl .ur{min-width:220px;max-width:300px;color:var(--muted)}
@@ -402,6 +403,19 @@ table.it{min-width:900px}
       g.f=g.rows[0];g.items=Object.keys(u).length;g.sb=sb;g.tp=tp;g.tw=tw;g.nd=nd;
       g.st=nd===g.rows.length?ST_D:(nd===0?ST_W:'Sebagian Dibayar')});
     return o}
+  /* Uraian: baris judul (berakhir ":") tetap teks biasa, barang-barangnya dibuat daftar bernomor */
+  function uraianParse(f,rows){
+    var t=String(f.uraian||'').trim(),head='',
+      p=t.split(/\r?\n|;/).map(function(x){return x.trim().replace(/^(\d+[\.\)]|[-*\u2022])\s*/,'')}).filter(Boolean);
+    if(p.length&&/:/.test(p[0])){var i=p[0].indexOf(':'),rest=p[0].slice(i+1).trim();head=p[0].slice(0,i+1).trim();
+      if(rest)p[0]=rest;else p.shift()}
+    if(head&&p.length)return {head:head,items:p};
+    if(!head&&p.length>1)return {head:'',items:p};
+    var n=[];(rows||[]).forEach(function(r){var v=String(r.nama_barang||'').trim();if(v&&n.indexOf(v)<0)n.push(v)});
+    if(n.length>1)return {head:head||t,items:n};
+    return null}
+  function uraianHtml(f,rows){var u=uraianParse(f,rows);
+    return u?(u.head?'<div>'+esc(u.head)+'</div>':'')+'<ol class="ulist">'+u.items.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ol>':esc(f.uraian||'—')}
   function gabung(rows,fn){var o=[];rows.forEach(function(r){var v=fn(r);if(v&&o.indexOf(v)<0)o.push(v)});return o.length?o.join(', '):'—'}
   function mtdPj(r){return stat(r)===ST_D?r.metode_bayar_pajak:''}
   function tglPj(r){return stat(r)===ST_D&&r.tanggal_bayar?tgl(r.tanggal_bayar):''}
@@ -429,7 +443,7 @@ table.it{min-width:900px}
       $('cnt').textContent=list.length+' nomor bukti';
       $('tb').innerHTML=list.length?list.map(function(g,c){var f=g.f;tot+=g.tp;tsb+=g.sb;
         return '<tr><td>'+(c+1)+'</td><td class="nw">'+tgl(f.tanggal)+'</td><td class="nw"><span class="kode">'+esc(g.no)+'</span></td>'
-        +'<td class="brg">'+esc(f.nama_penyedia||'—')+'</td><td class="uraian">'+esc(f.uraian||'—')+'</td><td class="r num nw">'+g.items+' item</td><td class="r num nw">'+g.rows.length+' pajak</td>'
+        +'<td class="brg">'+esc(f.nama_penyedia||'—')+'</td><td class="uraian">'+uraianHtml(f,g.rows)+'</td><td class="r num nw">'+g.items+' item</td><td class="r num nw">'+g.rows.length+' pajak</td>'
         +'<td class="r num nw">'+rp(g.sb)+'</td><td class="r num nw"><b>'+rp(g.tp)+'</b></td><td class="nw">'+esc(f.metode_pembayaran||'—')+'</td><td class="nw">'+esc(gabung(g.rows,mtdPj))+'</td><td class="nw">'+esc(gabung(g.rows,tglPj))+'</td>'
         +'<td class="nw"><span class="stp '+stCls(g.st)+'">'+g.st+'</span>'+(g.st==='Sebagian Dibayar'?'<span class="sub">Sisa '+rp(g.tw)+'</span>':'')+'</td>'
         +'<td class="r noprint"><span class="aksi"><button class="lihat" type="button" data-l="'+esc(g.no)+'">Lihat</button>'
@@ -448,8 +462,8 @@ table.it{min-width:900px}
     var rows=rowsOf(lihatNo);if(!rows.length){tutupLihat();return}
     var g=grup(rows)[0],f=g.f;
     $('lT').textContent=g.no;$('lSt').textContent=g.st;$('lSt').className='stp '+stCls(g.st);
-    $('lG').innerHTML=[['Tanggal Pesanan',tgl(f.tanggal)],['Nomor Negosiasi',f.kode_negosiasi],['Nama Penyedia',f.nama_penyedia||'—'],['Nama Kegiatan',f.nama_kegiatan||'—'],['Uraian',f.uraian||'—'],['Jenis Biaya',f.jenis_biaya||'Pajak'],['Metode Bayar Pesanan',f.metode_pembayaran||'—']]
-      .map(function(x){return '<div><small>'+x[0]+'</small><b>'+esc(x[1])+'</b></div>'}).join('');
+    $('lG').innerHTML=[['Tanggal Pesanan',tgl(f.tanggal)],['Nomor Negosiasi',f.kode_negosiasi],['Nama Penyedia',f.nama_penyedia||'—'],['Nama Kegiatan',f.nama_kegiatan||'—'],['Uraian',{h:uraianHtml(f,rows)}],['Jenis Biaya',f.jenis_biaya||'Pajak'],['Metode Bayar Pesanan',f.metode_pembayaran||'—']]
+      .map(function(x){return '<div><small>'+x[0]+'</small><b>'+(x[1]&&x[1].h!==undefined?x[1].h:esc(x[1]))+'</b></div>'}).join('');
     $('lTb').innerHTML=rows.map(function(r,c){var ok=stat(r)===ST_D;
       return '<tr><td>'+(c+1)+'</td><td class="nw"><span class="kode">'+esc(r.kode_id)+'</span></td><td class="nw">'+esc(r.sub_kode)+'</td><td>'+esc(r.nama_barang||'—')+'</td>'
       +'<td class="r num nw">'+rp(r.jumlah_sebelum_pajak)+'</td><td class="nw">'+esc(r.kode_pajak)+' <span class="pct">'+fmtP(r.persen_pajak)+'%</span></td><td class="r num nw"><b>'+rp(r.total_pajak)+'</b></td>'
