@@ -361,6 +361,110 @@ table.nego{min-width:1050px}
   body.printing-surat>*:not(#suratPrint){display:none!important}
   body.printing-surat #suratPrint{display:block!important;page:surat}
 }
+
+/* ===== Mode smartphone: jarak kiri-kanan elemen 5px, tidak ada elemen terpotong ===== */
+@media (max-width:600px){
+html,body{overflow-x:hidden;max-width:100%}
+.nav{padding:8px 5px;padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
+.brand{flex:1;min-width:0}
+.acct{flex:none;min-width:0;max-width:40%}.acct b{max-width:100px}
+.wrap{padding:12px 5px}
+.head{gap:8px;margin-bottom:12px}.head>div{min-width:0}
+.stats{grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.stat{padding:12px 14px}
+.box{padding:12px 5px}
+.ph{flex-wrap:wrap;gap:8px;margin-bottom:12px}.ph>div{min-width:0;flex:1 1 140px}.ph h2{font-size:16px}
+/* chip filter status: simetris dengan kontainer */
+.fchips.mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;padding:2px 0 10px}
+.mtab{width:100%;justify-content:center;padding:8px 4px;font-size:12.5px;min-width:0}
+.fchips .mtab[data-f="semua"]{grid-column:1/-1}
+/* tabel daftar negosiasi menjadi kartu */
+.tw.twl{overflow:visible;box-shadow:none;border-radius:0;background:none}
+table.tbl.nego,table.itbl{min-width:0;display:block;font-size:13px}
+.tbl.nego thead,.itbl thead{display:none}
+.tbl.nego tbody,.itbl tbody{display:grid;gap:8px}
+.tbl.nego tbody tr,.itbl tbody tr{display:block;background:var(--card);border-radius:12px;box-shadow:0 0 0 .5px var(--line),0 2px 8px rgba(30,30,80,.07);padding:4px 10px}
+.tbl.nego tbody tr:hover{background:var(--card)}
+.tbl.nego tbody tr td{display:block;position:relative;padding:7px 0 7px 40%;border-bottom:.5px solid var(--line);text-align:right;min-width:0;white-space:normal;word-break:break-word}
+.tbl.nego tbody tr td:last-child{border-bottom:0}
+.tbl.nego td::before{position:absolute;left:0;top:9px;width:38%;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left}
+.tbl.nego tbody tr td:nth-child(1)::before{content:"No"}
+.tbl.nego tbody tr td:nth-child(2)::before{content:"Tanggal"}
+.tbl.nego tbody tr td:nth-child(3)::before{content:"Kode Negosiasi"}
+.tbl.nego tbody tr td:nth-child(4)::before{content:"Calon Penyedia"}
+.tbl.nego tbody tr td:nth-child(5)::before{content:"Jumlah Item"}
+.tbl.nego tbody tr td:nth-child(6)::before{content:"Total Penawaran"}
+.tbl.nego tbody tr td:nth-child(7)::before{content:"Total Negosiasi"}
+.tbl.nego tbody tr td:nth-child(8)::before{content:"Penghematan"}
+.tbl.nego tbody tr td:nth-child(9)::before{content:"Status"}
+.tbl.nego tbody tr td.brg{min-width:0;padding-left:0;text-align:left}
+.tbl.nego td.brg::before{position:static;display:block;width:auto;margin-bottom:3px}
+.tbl.nego tbody tr td:nth-child(10){padding-left:0;text-align:left}
+.tbl.nego tbody tr td.state{padding:24px 8px;text-align:center;border:0}
+.tbl.nego td.state::before{content:none}
+.tbl.nego .aksi{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.tbl.nego .aksi .lihat,.tbl.nego .aksi .hapus{flex:1 1 auto}.tbl.nego .aksi .edt{flex:none}
+/* modal */
+.toast{left:5px;right:5px;max-width:none}
+.ov{padding:calc(8px + env(safe-area-inset-top)) 5px calc(8px + env(safe-area-inset-bottom))}
+.mcard,.mcard.w,.nm,.vw,.pv{width:100%}
+.mcard:not(.od){padding:16px 10px}
+.od>*:not(.od-hd){margin-left:5px;margin-right:5px}
+.od-hd{padding:12px 8px;gap:8px}.od-t h2{font-size:16px}
+.od-hero{padding:14px 12px}
+.od-grid{grid-template-columns:1fr 1fr;gap:6px}.oc{padding:9px 10px}
+.mfoot .btn{min-width:0}
+.nm-sec{flex-wrap:wrap}.nm-acts{margin-left:0;width:100%;justify-content:stretch}.nm-acts .btn{flex:1 1 auto}
+.pv-main{padding:6px}
+/* input item negosiasi: kartu per item */
+.itbl tbody tr{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 8px;padding:10px}
+.itbl tbody tr td{display:block;min-width:0;padding:0;border:0}
+.itbl td::before{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:3px}
+X
+.itbl tbody tr td:nth-child(2)::before{content:"Sub Kode"}
+.itbl tbody tr td:nth-child(3)::before{content:"Nama Barang/Jasa"}
+.itbl tbody tr td:nth-child(4)::before{content:"Satuan"}
+.itbl tbody tr td:nth-child(5)::before{content:"Jumlah"}
+.itbl tbody tr td:nth-child(6)::before{content:"Harga Penawaran (Rp)"}
+.itbl tbody tr td:nth-child(7)::before{content:"Harga Negosiasi (Rp)"}
+.itbl tbody tr td:nth-child(8)::before{content:"Total (Rp)"}
+.itbl td:nth-child(1){grid-column:1;align-self:center}
+.itbl td:nth-child(1)::before{content:"Item ";display:inline;margin:0;font-size:13px;font-weight:700;color:var(--text)}
+.itbl td:nth-child(2){grid-column:2;text-align:right;padding-right:36px;align-self:center}
+.itbl td:nth-child(2)::before{content:none}
+.itbl td:nth-child(3){grid-column:1/-1}
+.itbl td:nth-child(8){grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.itbl td:nth-child(8)::before{margin:0}
+.itbl td:nth-child(9){position:absolute;top:8px;right:8px}
+.itbl td:nth-child(9)::before{content:none}
+.itbl input,.itbl textarea.nb,.itbl input.hp,.itbl input.hn,.itbl input[type=number]{min-width:0!important;width:100%}
+/* detail negosiasi: item barang jadi kartu */
+.vw .tw{overflow:visible;box-shadow:none;border-radius:0}
+.vw .it{display:block;min-width:0;font-size:13px}
+.vw .it thead{display:none}
+.vw .it tbody,.vw .it tfoot{display:grid;gap:8px}.vw .it tfoot{margin-top:8px}
+.vw .it tbody tr{display:block;background:rgba(120,120,128,.09);border-radius:12px;padding:4px 10px}
+.vw .it tbody tr:nth-child(even){background:rgba(120,120,128,.09)}
+.vw .it tbody td{display:block;position:relative;padding:6px 0 6px 40%;border:0;border-bottom:.5px solid var(--line);text-align:right;white-space:normal;word-break:break-word}
+.vw .it tbody td:last-child{border-bottom:0}
+.vw .it tbody td::before{position:absolute;left:0;top:8px;width:38%;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left}
+.vw .it tbody tr td:nth-child(1)::before{content:"No"}
+.vw .it tbody tr td:nth-child(2)::before{content:"Sub Kode Item"}
+.vw .it tbody tr td:nth-child(3)::before{content:"Nama Barang"}
+.vw .it tbody tr td:nth-child(4)::before{content:"Satuan"}
+.vw .it tbody tr td:nth-child(5)::before{content:"Jumlah"}
+.vw .it tbody tr td:nth-child(6)::before{content:"Harga Penawaran"}
+.vw .it tbody tr td:nth-child(7)::before{content:"Harga Negosiasi"}
+.vw .it tbody tr td:nth-child(8)::before{content:"Total"}
+.vw .it tfoot tr{display:flex;justify-content:space-between;gap:10px;padding:10px;border-radius:12px;background:rgba(10,122,255,.08);font-weight:700}
+.vw .it tfoot td{display:block;padding:0!important;border:0!important;background:none!important;white-space:normal}
+.vw .it tfoot td[colspan="8"]{flex:1}
+/* dock bawah */
+.dock{padding:0 5px;bottom:calc(5px + env(safe-area-inset-bottom))}
+.dock nav{width:100%;gap:2px;padding:6px 4px}
+.d{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px;text-align:center;line-height:1.2}
+.d .ic{width:36px;height:36px}
+}
 </style>
 <script>if(!('PageSwapEvent' in window))document.documentElement.classList.add('pt-fb');</script>
 </head>
@@ -391,7 +495,7 @@ table.nego{min-width:1050px}
     <div class="ph"><span class="ic" style="background:linear-gradient(160deg,#ffb454,#f0780a)" data-i="nego"></span><div><h2>Daftar Hasil Negosiasi Barang</h2></div><span class="cnt" id="cnt">0 data</span></div>
     <label class="tsq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Cari kode negosiasi, penyedia, atau nama barang…" aria-label="Cari data" autocomplete="off"></label>
     <div class="fchips mtabs" id="fl" role="tablist" aria-label="Filter status"></div>
-    <div class="tw"><table class="tbl nego" aria-label="Daftar Hasil Negosiasi Barang"><thead><tr><th>No</th><th>Tanggal</th><th>Kode Negosiasi</th><th>Calon Penyedia</th><th class="r">Jumlah Item</th><th class="r">Total Penawaran</th><th class="r">Total Negosiasi</th><th class="r">Penghematan</th><th>Status</th><th class="r noprint">Aksi</th></tr></thead><tbody id="tb" aria-live="polite"></tbody></table></div>
+    <div class="tw twl"><table class="tbl nego" aria-label="Daftar Hasil Negosiasi Barang"><thead><tr><th>No</th><th>Tanggal</th><th>Kode Negosiasi</th><th>Calon Penyedia</th><th class="r">Jumlah Item</th><th class="r">Total Penawaran</th><th class="r">Total Negosiasi</th><th class="r">Penghematan</th><th>Status</th><th class="r noprint">Aksi</th></tr></thead><tbody id="tb" aria-live="polite"></tbody></table></div>
   </section>
   <div class="sp" id="lapTtd" aria-hidden="true"></div>
 </main>
@@ -449,7 +553,7 @@ table.nego{min-width:1050px}
     </div>
 
     <div class="nm-sec"><h3>Daftar Item Negosiasi</h3><div class="nm-acts"><button class="btn" id="itImp" type="button" title="Isi item dari file Excel hasil Analisis Kebutuhan Material &amp; RAB">Import dari Analisis</button><button class="btn" id="itAdd" type="button">+ Tambah Item</button></div><input type="file" id="itFile" accept=".xlsx" hidden></div>
-    <div class="tw"><table class="itbl"><thead><tr><th>No</th><th>Sub Kode Item</th><th>Nama Barang/Jasa</th><th>Satuan</th><th class="r">Jumlah</th><th class="r">Harga Penawaran (Rp)</th><th class="r">Harga Negosiasi (Rp)</th><th class="r">Total (Rp)</th><th></th></tr></thead><tbody id="itBody"></tbody></table></div>
+    <div class="tw twl"><table class="itbl"><thead><tr><th>No</th><th>Sub Kode Item</th><th>Nama Barang/Jasa</th><th>Satuan</th><th class="r">Jumlah</th><th class="r">Harga Penawaran (Rp)</th><th class="r">Harga Negosiasi (Rp)</th><th class="r">Total (Rp)</th><th></th></tr></thead><tbody id="itBody"></tbody></table></div>
     <div class="tot"><span>Jumlah Total <b id="grand">Rp 0</b></span><i id="terb">Terbilang: —</i></div>
 
     <div class="nm-sec"><h3>Penutup &amp; Penandatangan</h3></div>
