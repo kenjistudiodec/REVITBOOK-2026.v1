@@ -361,6 +361,95 @@ table.nego{min-width:1050px}
   body.printing-surat>*:not(#suratPrint){display:none!important}
   body.printing-surat #suratPrint{display:block!important;page:surat}
 }
+
+/* ===== Mode smartphone: jarak kiri-kanan elemen 5px, tidak ada elemen terpotong ===== */
+@media (max-width:600px){
+html,body{overflow-x:hidden;max-width:100%}
+/* navbar */
+.nav{padding:8px 5px;padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
+.nav>.sp{display:none}
+.brand{flex:1;min-width:0}
+.acct{flex:none;min-width:0;max-width:45%;padding-left:10px}.acct div{min-width:0}
+.acct b{max-width:100px}.acct small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* halaman */
+.wrap{padding:12px 5px}
+.head{gap:8px;margin-bottom:12px}.head>div{min-width:0}
+h1{overflow-wrap:anywhere}
+.stats{grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.stat{padding:12px 14px}
+.box{padding:12px 5px}
+.ph{flex-wrap:wrap;gap:8px;margin-bottom:12px}.ph>div:not(.seg){min-width:0;flex:1 1 140px}.ph h2{font-size:16px}
+.tsq input{text-overflow:ellipsis}
+/* filter status: kisi 2 kolom, tanpa geser */
+.fchips.mtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;padding:2px 0 10px;margin-bottom:6px}
+.fchips .mtab{width:100%;justify-content:center;padding:8px 4px;font-size:12.5px;min-width:0}
+.fchips .mtab[data-f="semua"]{grid-column:1/-1}
+/* tabel negosiasi menjadi kartu */
+.wrap .tw{overflow:visible;box-shadow:none;border-radius:0;background:none}
+.wrap table.tbl{min-width:0;display:block;font-size:13px}
+.tbl thead{display:none}
+.tbl tbody{display:grid;gap:8px}
+.tbl tbody tr{display:block;background:var(--card);border-radius:12px;box-shadow:0 0 0 .5px var(--line),0 2px 8px rgba(30,30,80,.07);padding:4px 10px}
+.tbl tbody tr:hover{background:var(--card)}
+.tbl tbody tr td{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:.5px solid var(--line);text-align:right;min-width:0;white-space:normal;word-break:break-word}
+.tbl tbody tr td:last-child{border-bottom:0}
+.tbl td::before{flex:none;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left;padding-top:2px}
+.tbl td:nth-child(1)::before{content:"No"}
+.tbl td:nth-child(2)::before{content:"Tanggal"}
+.tbl td:nth-child(3)::before{content:"Kode Negosiasi"}
+.tbl td:nth-child(4)::before{content:"Calon Penyedia"}
+.tbl td:nth-child(5)::before{content:"Jumlah Item"}
+.tbl td:nth-child(6)::before{content:"Total Penawaran"}
+.tbl td:nth-child(7)::before{content:"Total Negosiasi"}
+.tbl td:nth-child(8)::before{content:"Penghematan"}
+.tbl td:nth-child(9)::before{content:"Status"}
+.tbl .brg{min-width:0}
+.tbl td>div{min-width:0}
+.tbl .kode{white-space:normal;word-break:break-word;text-align:right}
+.tbl tbody tr td:nth-child(7){font-weight:700}
+.tbl tbody tr td:nth-child(10){display:block;text-align:left}
+.tbl td:nth-child(10)::before{content:none}
+.tbl .aksi{display:flex;flex-wrap:wrap;gap:6px;justify-content:stretch;width:100%}.tbl .aksi button{flex:1 1 auto}
+.tbl tbody tr td.state{display:block;text-align:center;border:0;padding:24px 8px}
+.tbl td.state::before{content:none}
+/* toast */
+.toast{left:5px;right:5px;max-width:none}
+/* modal */
+.ov{padding:calc(8px + env(safe-area-inset-top)) 5px calc(8px + env(safe-area-inset-bottom))}
+.mcard,.mcard.w,.mcard.vw{width:100%}
+.mcard:not(.od){padding:16px 10px}
+.od>*:not(.od-hd){margin-left:5px;margin-right:5px}
+.od-hd{padding:12px 8px;gap:8px}.od-t h2{font-size:16px}
+.od-hero{padding:14px 12px}
+.od-grid{grid-template-columns:1fr 1fr;gap:6px}.oc{padding:9px 10px}
+/* tabel item di modal menjadi baris ringkas (tanpa kolom sempit yang memotong kata/angka) */
+.od .it,.od .it tbody,.od .it tfoot{display:block;width:100%}
+.od .it thead{display:none}
+.od .it tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:9px 8px;border-bottom:.5px solid var(--line)}
+.od .it tbody tr:last-child{border-bottom:0}
+.od .it tbody td{display:block;padding:0;border:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:12.5px}
+.od .it tbody td:nth-child(1){order:1;flex:none;width:28px}
+.od .it tbody td:nth-child(3){order:2;flex:1 1 calc(100% - 44px);min-width:0;white-space:normal;overflow-wrap:break-word;font-weight:600;font-size:13px}
+.od .it tbody td:nth-child(2){order:3;margin-left:36px}
+.od .it tbody td:nth-child(2) .kode{white-space:normal;word-break:break-word}
+.od .it tbody td:nth-child(5){order:4;margin-right:-4px}
+.od .it tbody td:nth-child(4){order:5}
+.od .it tbody td:nth-child(6),.od .it tbody td:nth-child(7),.od .it tbody td:nth-child(8){flex:1 1 calc(100% - 36px);margin-left:36px;display:flex;justify-content:space-between;gap:8px}
+.od .it tbody td:nth-child(6){order:6}.od .it tbody td:nth-child(7){order:7}.od .it tbody td:nth-child(8){order:8;font-weight:700;color:var(--text)}
+.od .it tbody td:nth-child(6)::before{content:"Harga Penawaran";color:var(--muted)}
+.od .it tbody td:nth-child(7)::before{content:"Harga Negosiasi";color:var(--muted)}
+.od .it tbody td:nth-child(8)::before{content:"Total";color:var(--muted);font-weight:600}
+.od .it tfoot tr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 8px;background:rgba(10,122,255,.08);border-top:.5px solid var(--line)}
+.od .it tfoot tr+tr{border-top:0}
+.od .it tfoot td{display:block;padding:0;border:0;background:none;white-space:nowrap;font-size:13px}
+.od .it tfoot td[colspan="8"]{white-space:normal;font-size:12.5px}
+.mfoot .btn{min-width:0}
+/* dock bawah */
+.dock{padding:0 5px;bottom:calc(5px + env(safe-area-inset-bottom))}
+.dock nav{width:100%;gap:2px;padding:6px 4px}
+.d{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px;text-align:center;line-height:1.2}
+.d .ic{width:36px;height:36px}
+}
 </style>
 <script>if(!('PageSwapEvent' in window))document.documentElement.classList.add('pt-fb');</script>
 </head>
@@ -532,10 +621,10 @@ table.nego{min-width:1050px}
     $('cnt').textContent=list.length+' data';
     $('tb').innerHTML=list.length?list.map(function(x,n){var h=x.h,s=sumH(h),st=ST[h.status]||ST.proses;
       return '<tr><td>'+(n+1)+'</td><td class="nw">'+tgl(h.tanggal)+'</td><td class="nw"><span class="kode">'+esc(h.kode)+'</span></td>'
-      +'<td class="brg">'+esc(h.penyedia)+'<small>'+esc(h.alamat)+'</small></td>'
+      +'<td class="brg"><div>'+esc(h.penyedia)+'<small>'+esc(h.alamat)+'</small></div></td>'
       +'<td class="r num nw">'+h.items.length+' item</td>'
       +'<td class="r num nw">'+rp(s.awal)+'</td><td class="r num nw"><b>'+rp(s.nego)+'</b></td>'
-      +'<td class="r num nw">'+(s.hemat>0?'<span class="save">'+rp(s.hemat)+'</span><br><small class="mutedv">'+pct(s.hemat,s.awal)+'</small>':'<span class="mutedv">Rp 0</span>')+'</td>'
+      +'<td class="r num nw"><div>'+(s.hemat>0?'<span class="save">'+rp(s.hemat)+'</span><br><small class="mutedv">'+pct(s.hemat,s.awal)+'</small>':'<span class="mutedv">Rp 0</span>')+'</div></td>'
       +'<td><span class="st '+st[0]+'">'+st[1]+'</span></td>'
       +'<td class="r noprint"><span class="aksi"><button class="lihat" type="button" data-v="'+x.i+'">Lihat</button>'
       +'</span></td></tr>'}).join('')
@@ -676,6 +765,12 @@ table.nego{min-width:1050px}
   });
   render();muatData();
 })();
+</script>
+<script>
+/* Placeholder kotak pencarian dipersingkat di smartphone agar teksnya tidak terpotong */
+(function(){var q=document.getElementById('q');if(!q)return;var full=q.placeholder,mq=window.matchMedia('(max-width:600px)');
+  function f(){q.placeholder=mq.matches?'Cari kode, penyedia, barang…':full}f();
+  if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)})();
 </script>
 <script>
 /* Fallback transisi untuk browser tanpa dukungan View Transitions */
