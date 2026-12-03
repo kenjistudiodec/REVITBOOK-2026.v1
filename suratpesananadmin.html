@@ -462,6 +462,88 @@ table.nego{min-width:1050px}
 .sp-sig{break-inside:avoid;page-break-inside:avoid}
 .sp-pem{text-align:center;margin-top:8px;break-inside:avoid;page-break-inside:avoid}
 .sp-pem .sp-jb{font-weight:700;font-size:11pt}.sp-pem .sp-sg{height:24mm}.sp-pem .sp-nm{font-weight:700;text-decoration:underline;font-size:10.5pt}.sp-pem .sp-jk{font-size:10pt}
+
+/* ===== Mode smartphone: jarak kiri-kanan elemen 5px, tidak ada elemen terpotong ===== */
+@media (max-width:600px){
+html,body{overflow-x:hidden;max-width:100%}
+/* navbar */
+.nav{padding:8px 5px;padding-top:calc(8px + env(safe-area-inset-top));gap:8px}
+.nav>.sp{display:none}
+.brand{flex:1;min-width:0}
+.acct{flex:none;min-width:0;max-width:45%;padding-left:10px}.acct div{min-width:0}
+.acct b{max-width:100px}.acct small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* halaman */
+.wrap{padding:12px 5px}
+.head{gap:8px;margin-bottom:12px}.head>div{min-width:0}
+h1{overflow-wrap:anywhere}
+.stats{grid-template-columns:1fr;gap:8px;margin-bottom:8px}
+.stat{padding:12px 14px}
+.box{padding:12px 5px}
+.ph{flex-wrap:wrap;gap:8px;margin-bottom:12px}.ph>div:not(.seg){min-width:0;flex:1 1 140px}.ph h2{font-size:16px}
+.tsq input,.kit-q{text-overflow:ellipsis}
+/* tabel pesanan menjadi kartu */
+.wrap .tw{overflow:visible;box-shadow:none;border-radius:0;background:none}
+.wrap table.tbl{min-width:0;display:block;font-size:13px}
+.wrap .tbl thead{display:none}
+.wrap .tbl tbody{display:grid;gap:8px}
+.wrap .tbl tbody tr{display:block;background:var(--card);border-radius:12px;box-shadow:0 0 0 .5px var(--line),0 2px 8px rgba(30,30,80,.07);padding:4px 10px}
+.wrap .tbl tbody tr:hover{background:var(--card)}
+.wrap .tbl tbody tr td{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:.5px solid var(--line);text-align:right;min-width:0;white-space:normal;word-break:break-word}
+.wrap .tbl tbody tr td:last-child{border-bottom:0}
+.wrap .tbl td::before{flex:none;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;text-align:left;padding-top:2px}
+.wrap .tbl td:nth-child(1)::before{content:"No"}
+.wrap .tbl td:nth-child(2)::before{content:"Tanggal"}
+.wrap .tbl td:nth-child(3)::before{content:"Nomor Bukti/Pesanan"}
+.wrap .tbl td:nth-child(4)::before{content:"Kode Negosiasi"}
+.wrap .tbl td:nth-child(5)::before{content:"Kode Item"}
+.wrap .tbl td:nth-child(6)::before{content:"Jenis Biaya"}
+.wrap .tbl td:nth-child(7)::before{content:"Penyedia"}
+.wrap .tbl td:nth-child(8)::before{content:"Jumlah Item"}
+.wrap .tbl td:nth-child(9)::before{content:"Total Pesanan"}
+.wrap .tbl td:nth-child(10)::before{content:"Status"}
+.wrap .tbl .brg{min-width:0}
+.wrap .tbl td>div{min-width:0}
+.wrap .tbl .kode{white-space:normal;word-break:break-word;text-align:right}
+.wrap td.kit .kode{margin-left:auto}
+.wrap .kode.kbtn{word-break:normal;overflow-wrap:normal}.kode.kbtn span{white-space:nowrap}
+.wrap .tbl tbody tr td:nth-child(9){font-weight:700}
+.wrap .tbl tbody tr td.state{display:block;text-align:center;border:0;padding:24px 8px}
+.wrap .tbl td.state::before{content:none}
+/* toast */
+.toast{left:5px;right:5px;max-width:none}
+/* modal */
+.ov{padding:calc(8px + env(safe-area-inset-top)) 5px calc(8px + env(safe-area-inset-bottom))}
+.mcard,.mcard.nm,.mcard.pk{width:100%}
+.mcard:not(.od){padding:16px 10px}
+.nm-hd{gap:8px}.nm-hd>div{min-width:0;flex:1}.nm-hd h2{font-size:16px}.nm-hd small{display:block;overflow-wrap:anywhere}
+.nm-x{flex:none}
+/* tabel kode item di modal menjadi baris ringkas (tanpa kolom sempit yang memotong kata/angka) */
+.pk .tw{overflow-x:hidden}
+.pk .pktbl,.pk .pktbl tbody{display:block;min-width:0;width:100%}
+.pk .pktbl thead{display:none}
+.pk .pktbl tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:3px 8px;padding:9px 8px;border-bottom:.5px solid var(--line)}
+.pk .pktbl tbody tr:last-child{border-bottom:0}
+.pk .pktbl tbody td{display:block;padding:0;border:0;white-space:nowrap;overflow-wrap:normal;word-break:normal;font-size:12.5px;text-align:left}
+.pk .pktbl tbody td:nth-child(1){order:1;flex:none;width:28px}
+.pk .pktbl tbody td:nth-child(3){order:2;flex:1 1 calc(100% - 44px);min-width:0;white-space:normal;overflow-wrap:break-word;font-weight:600;font-size:13px}
+.pk .pktbl tbody td:nth-child(3) small{font-weight:500}
+.pk .pktbl tbody td:nth-child(2){order:3;margin-left:36px}
+.pk .pktbl tbody td:nth-child(2) .kode{white-space:normal;word-break:break-word}
+.pk .pktbl tbody td:nth-child(4){order:4}
+.pk .pktbl tbody td:nth-child(5),.pk .pktbl tbody td:nth-child(6){flex:1 1 calc(100% - 36px);margin-left:36px;display:flex;justify-content:space-between;gap:8px}
+.pk .pktbl tbody td:nth-child(5){order:5}.pk .pktbl tbody td:nth-child(6){order:6;font-weight:700;color:var(--text)}
+.pk .pktbl tbody td:nth-child(5)::before{content:"Harga Satuan";color:var(--muted)}
+.pk .pktbl tbody td:nth-child(6)::before{content:"Total";color:var(--muted);font-weight:600}
+.pk .pktbl tbody td[colspan]{order:0;flex:1 1 100%;width:auto;margin-left:0;display:block;white-space:normal}
+.pk .pktbl tbody td[colspan]::before{content:none}
+.pk .mfoot{flex-wrap:wrap}.pk .pk-sum{flex:1 1 100%;margin-right:0;overflow-wrap:anywhere}.pk .mfoot .btn{flex:1 1 auto;min-width:0}
+.mfoot .btn{min-width:0}
+/* dock bawah */
+.dock{padding:0 5px;bottom:calc(5px + env(safe-area-inset-bottom))}
+.dock nav{width:100%;gap:2px;padding:6px 4px}
+.d{flex:1 1 0;min-width:0;padding:6px 2px;font-size:11px;text-align:center;line-height:1.2}
+.d .ic{width:36px;height:36px}
+}
 </style>
 </head><body>
 <header class="nav">
@@ -595,7 +677,7 @@ table.nego{min-width:1050px}
   var KIT_MAX=10; /* lebih dari ini: tampil satu rentang kode, klik untuk daftar item */
   function kodeItem(p,n){var k=kodeList(p,n);
     if(!k.length)return '—';
-    if(k.length>KIT_MAX)return '<button type="button" class="kode kbtn" data-kit="'+PES.indexOf(p)+'" title="Klik untuk melihat '+k.length+' item" aria-label="Lihat daftar '+k.length+' kode item">'+esc(k[0])+' - '+esc(k[k.length-1])+'</button>';
+    if(k.length>KIT_MAX)return '<button type="button" class="kode kbtn" data-kit="'+PES.indexOf(p)+'" title="Klik untuk melihat '+k.length+' item" aria-label="Lihat daftar '+k.length+' kode item">'+'<span>'+esc(k[0])+'</span> - <span>'+esc(k[k.length-1])+'</span></button>';
     return k.map(function(c){return '<span class="kode">'+esc(c)+'</span>'}).join('')}
   function belum(){return NEG.filter(function(n){return n.kode&&String(n.status||'').toLowerCase()!=='batal'&&!PES.some(function(p){return p.kode_negosiasi===n.kode})})}
 
@@ -610,9 +692,9 @@ table.nego{min-width:1050px}
     $('cnt').textContent=list.length+' data';LAP=list;
     $('tb').innerHTML=list.length?list.map(function(x,c){var p=x.p,n=x.n;
       return '<tr><td>'+(c+1)+'</td><td class="nw">'+tgl(p.tanggal)+'</td><td class="nw"><span class="kode">'+esc(p.kode_pesanan)+'</span></td><td class="nw"><span class="kode">'+esc(p.kode_negosiasi)+'</span></td>'
-      +'<td class="kit">'+kodeItem(p,n)+'</td>'
+      +'<td class="kit"><div>'+kodeItem(p,n)+'</div></td>'
       +'<td class="nw">'+esc(namaJb(p.jenis_biaya_id))+'</td>'
-      +'<td class="brg">'+esc(n?n.penyedia:'—')+'<small>'+esc(n?n.alamat:'')+'</small></td><td class="r num nw">'+itemsP(p,n).length+' item</td><td class="r num nw"><b>'+rp(totalP(p))+'</b></td>'
+      +'<td class="brg"><div>'+esc(n?n.penyedia:'—')+'<small>'+esc(n?n.alamat:'')+'</small></div></td><td class="r num nw">'+itemsP(p,n).length+' item</td><td class="r num nw"><b>'+rp(totalP(p))+'</b></td>'
       +'<td class="nw"><span class="stp'+(/^selesai$/i.test(p.status||'')?' ok':'')+'">'+esc(statusP(p))+'</span></td>'
       +'</tr>'}).join('')
       :'<tr><td class="state" colspan="10">'+(loading?'Memuat data…':'Belum ada surat pesanan.')+'</td></tr>';
@@ -676,6 +758,12 @@ table.nego{min-width:1050px}
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mKit.classList.contains('open'))kitClose()});
   render();muat();
 })();
+</script>
+<script>
+/* Placeholder kotak pencarian dipersingkat di smartphone agar teksnya tidak terpotong */
+(function(){var mq=window.matchMedia('(max-width:600px)'),L=[['q','Cari bukti, penyedia, item…'],['kitQ','Cari kode atau nama barang…']].map(function(x){var e=document.getElementById(x[0]);return e?{e:e,full:e.placeholder,short:x[1]}:null}).filter(Boolean);
+  function f(){L.forEach(function(o){o.e.placeholder=mq.matches?o.short:o.full})}f();
+  if(mq.addEventListener)mq.addEventListener('change',f);else if(mq.addListener)mq.addListener(f)})();
 </script>
 <script>
 /* Fallback transisi untuk browser tanpa dukungan View Transitions */
