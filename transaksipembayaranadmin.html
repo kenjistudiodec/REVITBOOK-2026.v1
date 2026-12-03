@@ -638,14 +638,7 @@ h1{overflow-wrap:anywhere}
 <script src="config.js"></script>
 <script src="navbar-kepsek.js"></script>
 <script>
-/* =====================================================================
-   TRANSAKSI BARANG/JASA (ADMIN) — hanya pelaporan & pemantauan, tanpa input/ubah/hapus data.
-   Bila window.sb belum ada (config.js belum tersambung), halaman memakai data contoh.
-   Nanti ganti isi ambilData() dengan pembacaan dari Supabase (window.sb dari config.js).
-   Format baris: {nomor_order,tanggal:'YYYY-MM-DD',kode_rekening,jenis_pembayaran,nomor_bukti,penerima,uraian,
-                  nama_toko,alamat_toko,status:'selesai'|'proses',jenis_pajak,besaran_pajak,
-                  transaksi_item:[{nomor_urut,nama_barang,volume,satuan,harga_satuan,total_pembelian}]}
-   ===================================================================== */
+
 (function(){
   /* ----- Navbar: nama sekolah (isi manual) & akun dari sesi login bila ada ----- */
   var SEKOLAH={nama:'SMP Negeri 1 Contoh',sub:'Kab. Contoh, Prov. Contoh',logo:''};
