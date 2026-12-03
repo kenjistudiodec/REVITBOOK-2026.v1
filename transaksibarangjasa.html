@@ -461,6 +461,75 @@ table.tbl{min-width:0;display:block;font-size:13px}
 
 @media print{.mtabs,.nav,.dock,.toast,.ov,.lihat,.hapus,.lengkapi{display:none!important}body{background:#fff;padding:0}.wrap{padding:0}.panel{box-shadow:none;background:#fff}}
 
+.sp{font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:11pt;line-height:1.35;color:#000;text-align:left}
+.sp *{box-sizing:border-box}
+.sp table{min-width:0;width:auto;font-size:inherit}
+.sp th,.sp td{padding:0;border:0;background:none;color:#000;text-transform:none;letter-spacing:0;font-weight:inherit;font-size:inherit;white-space:normal;text-align:left;vertical-align:top}
+.sp tbody tr:hover{background:none}
+.sp th:last-child,.sp td:last-child{display:table-cell} /* batalkan aturan print tabel daftar yang menyembunyikan kolom terakhir */
+.sp-kop{display:flex;align-items:center;gap:10px;padding-bottom:7px;margin-bottom:14px;border-bottom:2.2pt solid #000;position:relative}
+.sp-kop:after{content:"";position:absolute;left:0;right:0;bottom:-5pt;border-bottom:.75pt solid #000}
+.sp-logo{flex:none;width:25mm;height:28mm;display:block;object-fit:contain}
+.sp-kop-t{flex:1;text-align:center;line-height:1.25}
+.sp-kop-t .k1{font-size:11pt;font-weight:700}
+.sp-kop-t .k2{font-size:11pt;font-weight:700}
+.sp-kop-t .k3{font-size:14pt;font-weight:700}
+.sp-kop-t .k4{font-size:10pt}
+.sp{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sp-jdl{text-align:center;font-size:13pt;font-weight:700;letter-spacing:1.2pt;margin:20px 0 0;padding:6pt 8pt;line-height:1.25;color:#fff;background:#12467f;border:1.5pt solid #0b2c52}
+.sp-sub{text-align:center;font-size:10pt;font-style:italic;padding:3pt 0;margin:0 0 12px;border:1.5pt solid #0b2c52;border-top:0;background:#eef4fb}
+.sp .sp-meta{width:100%;border-collapse:collapse;margin:0 0 12px;font-size:10.5pt}
+.sp .sp-meta td{border:1pt solid #1a1a1a;padding:4pt 8pt;vertical-align:middle;font-size:10.5pt}
+.sp .sp-meta td:first-child{width:52mm;background:#dbe7f5;font-weight:700}
+.sp-p{text-align:justify;margin:0 0 8px}
+.sp .sp-t{width:100%;border-collapse:collapse;table-layout:fixed;font-size:9pt;border:1.5pt solid #1a1a1a}
+.sp .sp-t th,.sp .sp-t td{border:1pt solid #1a1a1a;padding:5pt 6pt;vertical-align:middle}
+.sp .sp-t th{background:#dbe7f5;color:#0b2c52;font-weight:700;text-align:center;font-size:8.5pt;line-height:1.25;border-bottom:1.5pt solid #1a1a1a}
+.sp .sp-t td{font-size:9pt}.sp .sp-t td.c{text-align:center}.sp .sp-t td.r{text-align:right}
+.sp .sp-t tbody tr:nth-child(even) td{background:#f4f8fc}
+.sp .sp-t tbody tr.sp-tot td{background:#dbe7f5;font-weight:700;font-size:9.5pt;border-top:1.5pt solid #1a1a1a}
+.sp .sp-t thead{display:table-header-group}
+.sp-t tr{page-break-inside:avoid;break-inside:avoid}
+.sp .sp-sum{width:100%;border-collapse:collapse;table-layout:fixed;margin:10px 0 0}
+.sp .sp-sum td{border:1pt solid #1a1a1a;padding:5pt 8pt;text-align:center;background:#f4f8fc;vertical-align:middle}
+.sp .sp-sum td small{display:block;font-size:8pt;font-weight:400;color:#333}
+.sp .sp-sum td b{display:block;font-size:11pt;color:#0b2c52}
+.sp .sp-sum td.h{background:#e3f4e6}.sp .sp-sum td.h b{color:#1a6b2c}
+.sp .sp-sum{page-break-inside:avoid;break-inside:avoid}
+.sp-terb{font-size:9.5pt;font-style:italic;margin:8px 0 14px;padding:5pt 8pt;border:1pt solid #1a1a1a;border-left:4pt solid #12467f;background:#f4f8fc}
+.sp-ttd{display:grid;grid-template-columns:1fr 1fr;margin-top:18px;page-break-inside:avoid;break-inside:avoid}
+.sp-ttd>div{text-align:center}
+.sp-ttd .sp-tg{font-size:10pt;min-height:1.4em}
+.sp-ttd .sp-jb{font-weight:700;font-size:11pt}
+.sp-ttd .sp-sg{height:24mm}
+.sp-ttd .sp-nm{font-weight:700;text-decoration:underline;font-size:10.5pt}
+.sp-ttd .sp-jk{font-size:10pt}
+
+.sp-note{font-size:8.5pt;font-style:italic;margin:4px 0 8px;color:#333}
+
+/* ===== Cetak Laporan (daftar): landscape, ber-KOP, tabel tidak terpotong — sama dengan negosiasi.html ===== */
+#lapKop,#lapInfo,#lapTbl{display:none}
+@page{size:A4 landscape;margin:12mm 12mm 14mm}
+@media print{
+  body{background:#fff!important;padding:0!important;min-height:0!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  #lapKop,#lapInfo,#lapTbl{display:block}
+  .head,.panel,.ph,.sheet{display:none!important}
+  .wrap{padding:0!important;max-width:none!important}
+  table.lap{width:100%;min-width:0;table-layout:auto;border-collapse:collapse;font-family:"Times New Roman",Times,"Liberation Serif",serif;font-size:9pt;border:1.5pt solid #1a1a1a}
+  table.lap th,table.lap td{border:1pt solid #1a1a1a;padding:4pt 5pt;color:#000;vertical-align:middle;background:none;line-height:1.25;font-size:9pt;text-transform:none;letter-spacing:0}
+  table.lap th{background:#dbe7f5!important;color:#0b2c52;text-align:center;font-size:8.5pt;font-weight:700;border-bottom:1.5pt solid #1a1a1a}
+  table.lap td.nw,table.lap td.num{white-space:nowrap}
+  table.lap td.c{text-align:center}table.lap td.r{text-align:right}
+  table.lap td.ur{color:#000;min-width:55mm;max-width:none}
+  table.lap .ur-h{display:block}
+  table.lap .ur-l{margin:2pt 0 0;padding:0;list-style:none}
+  table.lap .ur-l li{padding-left:10pt;margin:0 0 1pt;color:#000}
+  table.lap .ur-l li::before{left:1pt;color:#000}
+  table.lap tbody tr:nth-child(even) td{background:#f4f8fc}
+  table.lap tbody tr.tot td{background:#dbe7f5!important;font-weight:700;border-top:1.5pt solid #1a1a1a}
+  table.lap thead{display:table-header-group}
+  table.lap tr{break-inside:avoid;page-break-inside:avoid}
+}
 </style>
 <script>if(!('PageSwapEvent' in window))document.documentElement.classList.add('pt-fb');</script>
 </head>
@@ -479,6 +548,8 @@ table.tbl{min-width:0;display:block;font-size:13px}
 </header>
 
 <main class="wrap">
+  <div class="sp" id="lapKop" aria-hidden="true"></div>
+  <div class="sp" id="lapInfo" aria-hidden="true"></div>
   <div class="head">
     <div><h1>Transaksi Barang/Jasa</h1><p>Ringkasan transaksi pembelian barang dan jasa</p></div>
     <span class="chip" id="period">Tahun 2026</span>
@@ -499,6 +570,8 @@ table.tbl{min-width:0;display:block;font-size:13px}
     <div class="mtabs" id="mTabs" role="tablist" aria-label="Filter bulan"></div>
     <div class="tw twl"><table class="tbl" aria-label="Daftar Transaksi Pembelian Barang dan Jasa"><thead><tr><th>No</th><th>Tanggal</th><th>No. Order</th><th>No. Bukti</th><th>Jenis Biaya</th><th>Uraian</th><th>Penerima</th><th class="r">Pengeluaran</th><th>Berkas</th><th>Status</th><th class="r">Aksi</th></tr></thead><tbody id="tb" aria-live="polite"></tbody></table></div>
   </section>
+  <div id="lapTbl" aria-hidden="true"></div>
+  <div class="sp" id="lapTtd" aria-hidden="true"></div>
 </main>
 
 <!-- Sticky footer (menu sama dengan halaman Transaksi Pembayaran) -->
@@ -506,7 +579,7 @@ table.tbl{min-width:0;display:block;font-size:13px}
   <nav aria-label="Aksi halaman">
     <a class="d" href="adminbendahara.html"><span class="ic" style="background:linear-gradient(160deg,#4da3ff,#0a5fe0)" data-i="home"></span>Beranda</a>
     <button class="d" id="addBtn" type="button" aria-haspopup="dialog" aria-controls="sheetTrx"><span class="ic" style="background:linear-gradient(160deg,#5be37a,#1fa23c)" data-i="bag"></span>Transaksi Barang/Jasa</button>
-    <a class="d" id="printBtn" href="berkas-dokumen.html"><span class="ic" style="background:linear-gradient(160deg,#ffb454,#f0780a)" data-i="print"></span>Cetak Laporan</a>
+    <button class="d" id="printBtn" type="button"><span class="ic" style="background:linear-gradient(160deg,#ffb454,#f0780a)" data-i="print"></span>Cetak Laporan</button>
   </nav>
 </div>
 
@@ -817,6 +890,7 @@ table.tbl{min-width:0;display:block;font-size:13px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="ttd-laporan.js"></script>
 <script>
 /* =====================================================================
    HALAMAN CONTOH — data di bawah ini statis (belum tersambung ke Supabase).
@@ -1797,6 +1871,64 @@ table.tbl{min-width:0;display:block;font-size:13px}
   $('editBtn').addEventListener('click',function(){toast('Contoh tampilan: form edit belum dibuat.')});
   [mo,md].forEach(function(m){m.addEventListener('click',function(e){if(e.target===m){if(m===md)delClose();else closeM(m)}})});
   document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;if(su.classList.contains('open')){closeUp();return}if(sh.classList.contains('open')){closeSheet();return}if(md.classList.contains('open'))delClose();else if(mo.classList.contains('open'))closeM(mo)});
+
+  /* ----- Cetak Laporan (daftar): KOP + ringkasan + tabel + tanda tangan, landscape (sama dengan negosiasi.html) ----- */
+  function pad2(n){n=String(n);return n.length<2?'0'+n:n}
+  function today(){var d=new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())}
+  function tglPanjang(d){var a=String(d||'').split('-');if(a.length<3||!a[0])return '…………';return (+a[2])+' '+BLN[+a[1]-1]+' '+a[0]}
+  function kopPemerintah(I){
+    var kab=String(I.kabupaten||'').trim(),prov=String(I.provinsi||'').trim(),nm=String(I.nama_sekolah||'').toUpperCase();
+    /* SMA/SMK/SLB dikelola provinsi; selain itu kabupaten/kota. */
+    if(/^(SMA|SMK|SLB)/.test(nm)&&prov)return ('PEMERINTAH PROVINSI '+prov.replace(/^provinsi\s+/i,'')).toUpperCase();
+    if(kab)return ('PEMERINTAH '+(/^(kabupaten|kota)\s/i.test(kab)?kab:'KABUPATEN '+kab)).toUpperCase();
+    if(prov)return ('PEMERINTAH PROVINSI '+prov.replace(/^provinsi\s+/i,'')).toUpperCase();
+    return 'PEMERINTAH';
+  }
+  function alamatSek(I){
+    var a=[I.alamat_jalan,I.desa_kelurahan&&'Desa/Kel. '+I.desa_kelurahan,I.kecamatan&&'Kec. '+I.kecamatan,I.kabupaten,I.provinsi,I.kode_pos].filter(Boolean).join(', ');
+    return a||I.alamat_lengkap||'';
+  }
+  function kontakSek(I){var k=[];if(I.telepon)k.push('Telp. '+esc(I.telepon));if(I.email)k.push('Email: '+esc(I.email));return k.join(' | ')}
+  function kopHTML(I,kopTxt){
+    var sek=I.nama_sekolah||'',logo=I.logo_url?'<img class="sp-logo" src="'+esc(I.logo_url)+'" alt="">':'<span class="sp-logo"></span>',kontak=kontakSek(I);
+    return '<div class="sp-kop">'+logo+'<div class="sp-kop-t"><div class="k1">'+esc(kopTxt)+'</div><div class="k2">DINAS PENDIDIKAN</div><div class="k3">'+esc(sek.toUpperCase())+'</div>'
+      +(alamatSek(I)?'<div class="k4">Alamat: '+esc(alamatSek(I))+'</div>':'')+(kontak?'<div class="k4">'+kontak+'</div>':'')+'</div><span class="sp-logo"></span></div>';
+  }
+  var lapSkip=false;
+  function siapLaporan(){
+    var I=IDENT||{nama_sekolah:SEKOLAH.nama,kabupaten:'Kabupaten Contoh',provinsi:'Contoh',kecamatan:'Contoh'}; /* contoh bila Supabase belum aktif */
+    var L=trxIdx().map(function(i){return rows[i]}),tot=0,sl=0,pr=0;
+    L.forEach(function(r){tot+=Number(r.pengeluaran)||0;if(r.status==='selesai')sl++;else pr++});
+    var bl=bulanAktif==='all'?'Semua':BLN[+bulanAktif-1],kw=String($('qTrx').value||'').trim();
+    $('lapKop').innerHTML=kopHTML(I,kopPemerintah(I));
+    $('lapInfo').innerHTML='<div class="sp-jdl">DAFTAR TRANSAKSI PEMBELIAN BARANG DAN JASA</div>'
+      +'<div class="sp-sub">Kegiatan Revitalisasi Pendidikan · Tahun '+yr+' · Bulan: '+esc(bl)+(kw?' · Pencarian: “'+esc(kw)+'”':'')+' · Dicetak '+tglPanjang(today())+'</div>'
+      +'<table class="sp-sum"><tbody><tr><td><small>Jumlah Data</small><b>'+L.length+' transaksi</b></td><td class="h"><small>Total Pengeluaran</small><b>'+rp(tot)+'</b></td><td><small>Selesai</small><b>'+sl+' transaksi</b></td><td><small>Diproses</small><b>'+pr+' transaksi</b></td></tr></tbody></table>'
+      +'<div class="sp-note"></div>';
+    var th='<tr><th>No</th><th>Tanggal</th><th>No. Order</th><th>No. Bukti</th><th>Jenis Biaya</th><th>Uraian</th><th>Penerima</th><th>Pengeluaran</th><th>Status</th></tr>';
+    var tb=L.map(function(r,n){
+      return '<tr><td class="c num">'+(n+1)+'</td><td class="nw">'+(r.tanggal?tgl(r.tanggal):'—')+'</td><td class="nw">'+esc(r.nomor_order||'—')+'</td><td class="nw"><b>'+esc(r.nomor_bukti||'—')+'</b></td>'
+        +'<td>'+esc(r.kode_rekening||'—')+'</td><td class="ur">'+uraianHtml(r)+'</td><td>'+esc(r.penerima||'—')+'</td>'
+        +'<td class="r num nw">'+rp(r.pengeluaran)+'</td><td class="c nw">'+(r.status==='selesai'?'Selesai':'Diproses')+'</td></tr>'}).join('');
+    var ft=L.length?'<tr class="tot"><td colspan="7" class="r">Jumlah Total</td><td class="r num nw">'+rp(tot)+'</td><td></td></tr>':'<tr><td colspan="9" class="c">Tidak ada data.</td></tr>';
+    $('lapTbl').innerHTML='<table class="lap" aria-label="Daftar Transaksi Pembelian Barang dan Jasa"><thead>'+th+'</thead><tbody>'+tb+ft+'</tbody></table>';
+  }
+  window.addEventListener('beforeprint',function(){if(!lapSkip)siapLaporan()});
+  function cetakLaporan(blokTtd){
+    siapLaporan();$('lapTtd').innerHTML=blokTtd||'';lapSkip=true;
+    var tunggu=[].slice.call(document.querySelectorAll('#lapKop img')).map(function(im){return im.complete?Promise.resolve():new Promise(function(r){im.onload=im.onerror=r})});
+    Promise.all(tunggu).then(function(){
+      var judul=document.title;document.title='Daftar Transaksi Pembelian Barang dan Jasa'; /* nama file default saat simpan PDF */
+      var selesai=function(){document.title=judul;lapSkip=false;$('lapTtd').innerHTML='';window.removeEventListener('afterprint',selesai)};
+      window.addEventListener('afterprint',selesai);
+      window.print();
+    });
+  }
+  $('printBtn').addEventListener('click',function(){
+    /* Pilih penanda tangan dulu (data dari penanda-tangan.html), baru cetak. Variabel TTD lokal = daftar penanda tangan, jadi modul dipanggil lewat window.TTD */
+    if(window.TTD&&typeof window.TTD.pilih==='function')window.TTD.pilih({tempat:(IDENT&&IDENT.kecamatan)||''},cetakLaporan);
+    else{toast('Modul tanda tangan (ttd-laporan.js) tidak termuat; laporan dicetak tanpa tanda tangan.');cetakLaporan('')}
+  });
 
   render();muat();
 })();
