@@ -73,6 +73,7 @@ h1{font-size:clamp(34px,6vw,56px);line-height:1.05;letter-spacing:-.03em;font-we
 .btn.primary:hover{background:var(--accent-2)}
 .btn.ghost{background:rgba(120,120,128,.18);color:var(--text)}
 .btn:active{transform:scale(.97)}
+.btn[hidden]{display:none}
 
 /* Sections */
 h2{font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;line-height:1.15;margin-bottom:10px}
@@ -220,6 +221,7 @@ dialog{--text:#1d1d1f;--muted:#6e6e73;--accent:#0a7aff;--accent-2:#0062d6;--line
         <div class="cta">
           <button class="btn primary" id="openLogin" type="button">Login</button>
           <a class="btn ghost" href="#fitur">Lihat fitur</a>
+          <button class="btn ghost" id="pwaInstallBtn" type="button" hidden>⬇ Install</button>
         </div>
       </div>
       <img class="banner" src="banner.png" alt="Banner RevitBook" onerror="this.style.display='none'">
