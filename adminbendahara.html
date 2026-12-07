@@ -195,6 +195,19 @@ table.jb{width:100%;border-collapse:collapse;font-size:13px}
 .kvg.k3{grid-template-columns:repeat(3,1fr)}
 @media (max-width:1180px){.kvg.k3{grid-template-columns:repeat(2,1fr)}.kvg.k3>.kv:last-child:nth-child(odd){grid-column:1/-1}}
 @media (max-width:720px){.kvg,.kvg.k3{grid-template-columns:1fr}}
+/* Modal pesan masuk dari Dinas */
+#sheetPesanMasuk{width:min(520px,calc(100% - 32px))}
+.pm-ico{width:64px;height:64px;margin:2px auto 12px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(160deg,#ffb454,#f0780a);
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -5px 8px rgba(0,0,0,.2),0 8px 20px rgba(240,120,10,.45)}
+.pm-ico svg{width:34px;height:34px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.pm-list{display:grid;gap:10px;max-height:52vh;overflow:auto;margin-bottom:14px;text-align:left}
+.pm-item{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.1);border:.5px solid var(--line)}
+.pm-item p{font-size:14px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.pm-item .ttd{margin-top:10px;font-size:13px;color:var(--muted)}.pm-item .ttd b{color:var(--text)}
+.pm-item small{display:block;margin-top:2px;font-size:11px;color:var(--muted)}
+.pm-act{display:flex;justify-content:flex-end}
+.pm-act button{font-size:14px;font-weight:600;padding:10px 26px;border-radius:12px;color:#fff;background:linear-gradient(160deg,#4da3ff,#0a5fe0)}
+.pm-act button:hover{filter:brightness(1.08)}
 </style>
 <script>if(!('PageSwapEvent' in window))document.documentElement.classList.add('pt-fb');</script>
 </head>
@@ -250,6 +263,13 @@ table.jb{width:100%;border-collapse:collapse;font-size:13px}
 <!-- Slide-up menu -->
 <div id="root">
   <div class="scrim" id="scrim"></div>
+
+  <section class="sheet modal" id="sheetPesanMasuk" role="dialog" aria-modal="true" aria-labelledby="pmTitle" aria-hidden="true">
+    <div class="pm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v9"/><circle cx="12" cy="19" r=".6" fill="currentColor"/></svg></div>
+    <div class="sh"><h2 id="pmTitle">Pesan untuk Sekolah Anda</h2></div>
+    <div class="pm-list" id="pmList"></div>
+    <div class="pm-act"><button type="button" id="pmClose">Close</button></div>
+  </section>
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-hidden="true">
     <div class="grab"></div>
     <div class="sh">
@@ -497,6 +517,7 @@ table.jb{width:100%;border-collapse:collapse;font-size:13px}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="config.js"></script>
+<script src="configpesan.js"></script>
 <script src="navbar-sekolah.js"></script>
 <script>
 /* Preview Manajemen Keuangan: data dari buku_bank, buku_tunai, pajak_pesanan (Supabase, via config.js) */
@@ -627,5 +648,43 @@ table.jb{width:100%;border-collapse:collapse;font-size:13px}
 })();
 </script>
 <script src="navbar-bendahara.js"></script>
+<script>
+/* Saat halaman dibuka: cek tabel pesan_sekolah (Supabase khusus pesan via configpesan.js; identitas sekolah via config.js). Bila ada pesan dengan NPSN dan Nama Sekolah yang sama
+   dengan identitas sekolah ini, tampilkan di modal tengah layar (Pesan + Tertanda) dengan tombol Close. */
+(function(){
+  var $=function(i){return document.getElementById(i)},CFG=window.APP_CONFIG||{},TB=CFG.TABEL||{},TP=(window.PESAN_CONFIG&&window.PESAN_CONFIG.TABEL)||'pesan_sekolah',TID=TB.identitas_program||'identitas_program';
+  var esc=function(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+  var nrm=function(t){return String(t==null?'':t).toLowerCase().replace(/\s+/g,' ').trim()};
+  var pad=function(n){return String(n).padStart(2,'0')};
+  function waktu(v){var d=new Date(v);return isNaN(d)?'':pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' '+pad(d.getHours())+':'+pad(d.getMinutes())}
+  var root=$('root'),dlg=$('sheetPesanMasuk'),opener=null;
+  function tutup(){if(!dlg.classList.contains('on'))return;root.classList.remove('open');dlg.classList.remove('on');dlg.setAttribute('aria-hidden','true');if(opener&&opener.focus)opener.focus()}
+  function tampil(d){
+    $('pmList').innerHTML=d.map(function(x){return '<div class="pm-item"><p>'+esc(x.pesan)+'</p><div class="ttd">Tertanda: <b>'+esc(x.tertanda)+'</b></div>'+(waktu(x.created_at)?'<small>'+waktu(x.created_at)+'</small>':'')+'</div>'}).join('');
+    opener=document.activeElement;
+    root.classList.add('open');dlg.classList.add('on');dlg.setAttribute('aria-hidden','false');$('pmClose').focus()}
+  $('pmClose').addEventListener('click',tutup);
+  $('scrim').addEventListener('click',tutup);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')tutup()});
+
+  async function cek(){var sb=window.sb,sp=window.sbPesan;
+    if(!sp){console.warn('[pesan] window.sbPesan belum ada: pastikan configpesan.js terpasang & termuat');return}
+    if(!sb){console.warn('[pesan] window.sb (config.js) belum ada: identitas sekolah tidak bisa dibaca');return}
+    try{
+      var r=await sb.from(TID).select('*').order('created_at',{ascending:true}).limit(1).maybeSingle();
+      if(r.error)r=await sb.from(TID).select('*').limit(1).maybeSingle();
+      var x=r&&r.data;if(!x)return;
+      var npsn=String(x.npsn||'').replace(/\D/g,''),
+          nama=nrm(x.nama_sekolah||x.nama||x.sekolah||x.nama_satuan_pendidikan||($('navName')&&$('navName').textContent));
+      if(!npsn||!nama){console.warn('[pesan] NPSN/Nama Sekolah tidak ditemukan di '+TID);return}
+      var q=await sp.from(TP).select('id,npsn,nama_sekolah,pesan,tertanda,created_at').eq('npsn',npsn).order('id',{ascending:false}).limit(50);
+      if(q.error){console.warn('[pesan] gagal membaca '+TP+':',q.error.message);return}
+      var d=(q.data||[]).filter(function(m){return nrm(m.nama_sekolah)===nama});
+      console.log('[pesan] NPSN '+npsn+' · '+(q.data||[]).length+' pesan NPSN sama, '+d.length+' cocok nama');
+      if(d.length)tampil(d);
+    }catch(e){console.warn('[pesan]',e)}}
+  cek();
+})();
+</script>
 </body>
 </html>
